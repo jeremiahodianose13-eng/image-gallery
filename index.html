@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Photo Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon"></span>
+            Gallery
+        </div>
+
+        <nav class="nav">
+    
+              
+                <button class="active" data-page="all">  <i class="fas fa-images"></i><span>All Photos</span></button>
+
+        
+    
+            <button data-page="albums"><i class="fa-solid fa-compact-disc"></i><span>Albums</span></button>
+            <button data-page="favorites"><i class="fas fa-heart"></i><span>Favorites</span></button>
+            <button data-page="trash"><i class="fas fa-trash"></i><span>Trash</span></button>
+            <button data-page="settings"><i class="fas fa-cog"></i><span>Settings</span></button>
+            <button data-page="account"><i class="fas fa-user-circle"></i><span>Account</span></button>
+        </nav>
+
+        <div class="storage">
+            <p>Storage Used</p>
+            <p id="storageText">2.8 GB / 5 GB</p>
+            <div class="progress"><span></span></div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="search">
+                <span>⌕</span>
+                <input type="text" id="searchInput" placeholder="Search photos...">
+            </div>
+
+            <div class="top-actions">
+                <button id="themeBtn">☾</button>
+                <div class="avatar">I</div>
+            </div>
+        </header>
+
+        <section id="albumSection">
+            <div class="section-heading">
+                <h2>Albums</h2>
+                <button id="seeAlbums">See all →</button>
+            </div>
+
+            <div class="albums">
+
+                <div class="album" data-category="Nature">
+                    <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=500" alt="Nature">
+                    <div class="album-info">
+                        <h3>Nature</h3>
+                        <p>245 photos</p>
+                    </div>
+                </div>
+
+                <div class="album" data-category="Cities">
+                    <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500" alt="Cities">
+                    <div class="album-info">
+                        <h3>Cities</h3>
+                        <p>132 photos</p>
+                    </div>
+                </div>
+
+                <div class="album" data-category="Flowers">
+                    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=500" alt="Flowers">
+                    <div class="album-info">
+                        <h3>Flowers</h3>
+                        <p>98 photos</p>
+                    </div>
+                </div>
+
+                <div class="album" data-category="Cars">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500" alt="Cars">
+                    <div class="album-info">
+                        <h3>Cars</h3>
+                        <p>76 photos</p>
+                    </div>
+                </div>
+
+                <div class="album" data-category="Travel">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500" alt="Travel">
+                    <div class="album-info">
+                        <h3>Travel</h3>
+                        <p>120 photos</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="photoSection">
+            <div class="section-heading photo-heading">
+                <h2 id="pageTitle">All Photos</h2>
+
+                <div class="controls">
+                    <button class="back-btn" id="backToAlbums" type="button" hidden>← All albums</button>
+
+                    <select id="categoryFilter">
+                        <option value="all">All Media</option>
+                        <option value="Nature">Nature</option>
+                        <option value="Cities">Cities</option>
+                        <option value="Flowers">Flowers</option>
+                        <option value="Cars">Cars</option>
+                        <option value="Travel">Travel</option>
+                    </select>
+
+                    <select id="sortFilter">
+                        <option value="new">Newest First</option>
+                        <option value="old">Oldest First</option>
+                    </select>
+
+                    <button class="view-btn active" id="gridBtn">▦</button>
+                    <button class="view-btn" id="listBtn">☷</button>
+
+                    <button class="upload-btn" id="uploadBtn">+ Upload</button>
+
+                    <input type="file" id="fileInput" accept="image/*" multiple>
+
+                </div>
+            </div>
+
+            <div class="photo-grid" id="photoGrid"></div>
+        </section>
+
+        <section id="settingsSection" class="page-panel" hidden>
+            <div class="section-heading">
+                <h2>Settings</h2>
+            </div>
+            <div class="settings-card">
+                <div>
+                    <h3>Appearance</h3>
+                    <p>Choose the look that feels right for your gallery.</p>
+                </div>
+                <button class="upload-btn" id="settingsThemeBtn" type="button">Switch theme</button>
+            </div>
+            <div class="settings-card">
+                <div>
+                    <h3>Recently deleted</h3>
+                    <p>Photos in Trash stay here until you restore or remove them.</p>
+                </div>
+                <button class="secondary-btn" id="openTrashBtn" type="button">Open Trash</button>
+            </div>
+            <div class="settings-card">
+                <div>
+                    <h3>Gallery storage</h3>
+                    <p id="settingsStorageText">Storage used by this gallery.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="accountSection" class="account-section" hidden>
+            <div class="account-layout">
+                <aside class="account-showcase" aria-label="About Gallery">
+                    <a class="account-brand" href="#" aria-label="Gallery home">
+                        <span class="logo-icon"></span> Gallery
+                    </a>
+                    <div class="account-copy">
+                        <p class="eyebrow">YOUR PHOTOS, YOUR STORY</p>
+                        <h2>Every moment, all in one place.</h2>
+                        <p>Keep the photos you love organized and close at hand.</p>
+                    </div>
+                    <div class="showcase-mosaic" aria-hidden="true">
+                        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=500" alt="">
+                        <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500" alt="">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500" alt="">
+                    </div>
+                    <p class="showcase-footnote">A little more room for what matters.</p>
+                </aside>
+
+                <div class="account-form-panel">
+                    <div class="account-mobile-brand">
+                        <span class="logo-icon"></span> Gallery
+                    </div>
+                    <p class="eyebrow">WELCOME TO GALLERY</p>
+                    <h2 id="authTitle">Welcome back</h2>
+                    <p class="auth-description" id="authDescription">Sign in to see your favorite moments.</p>
+
+                    <form id="accountForm">
+                        <div class="auth-field" id="nameField" hidden>
+                            <label for="nameInput">Your name</label>
+                            <input id="nameInput" name="name" type="text" autocomplete="name" placeholder="Your name">
+                        </div>
+                        <div class="auth-field">
+                            <label for="emailInput">Email address</label>
+                            <input id="emailInput" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="auth-field">
+                            <label for="passwordInput">Password</label>
+                            <div class="password-input">
+                                <input id="passwordInput" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" minlength="8" required>
+                                <button id="togglePasswordBtn" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+                            </div>
+                        </div>
+                        <button class="auth-submit" id="authSubmitBtn" type="submit">Sign in</button>
+                    </form>
+
+                    <div class="auth-divider"><span>or continue with</span></div>
+                    <div class="provider-buttons">
+                        <button class="provider-btn" type="button" data-provider="Google">
+                            <i class="fa-brands fa-google" aria-hidden="true"></i><span>Google</span>
+                        </button>
+                        <button class="provider-btn" type="button" data-provider="Facebook">
+                            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>Facebook</span>
+                        </button>
+                        <button class="provider-btn" type="button" data-provider="Apple">
+                            <i class="fa-brands fa-apple" aria-hidden="true"></i><span>Apple</span>
+                        </button>
+                    </div>
+
+                    <p class="auth-status" id="authStatus" role="status" aria-live="polite">
+                        Sign-in services are not connected yet. Your details will not be sent or saved.
+                    </p>
+                    <p class="auth-mode-prompt">
+                        <span id="authModePrompt">New to Gallery?</span>
+                        <button id="authModeBtn" type="button">Create an account</button>
+                    </p>
+                    <button class="guest-btn" id="continueAsGuestBtn" type="button">Continue as guest</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div class="selection-bar" id="selectionBar">
+    <span id="selectedCount">0 selected</span>
+    <button id="favoriteSelected">♡ Favorite</button>
+    <button id="downloadSelected">↓ Download</button>
+    <button id="restoreSelected" hidden>↶ Restore</button>
+    <button class="delete" id="deleteSelected">Delete</button>
+    <button id="clearSelection">✕</button>
+</div>
+
+<div class="modal" id="modal">
+    <button class="close" id="closeModal">×</button>
+    <img id="previewImage" src="" alt="Photo preview">
+    <div class="modal-toolbar">
+        <p id="wallpaperStatus" role="status">Set this photo as the gallery background.</p>
+        <div class="modal-buttons">
+            <button class="wallpaper-btn" id="setWallpaperBtn" type="button">Set as wallpaper</button>
+            <button class="remove-wallpaper-btn" id="removeWallpaperBtn" type="button" hidden>Remove wallpaper</button>
+        </div>
+    </div>
+    <p class="modal-caption" id="previewCaption"></p>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
